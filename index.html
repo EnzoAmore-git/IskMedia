@@ -19,7 +19,15 @@
       <a href="#about">О редакции</a>
     </nav>
     <div class="tools">
-      <button data-panel="search" aria-label="Поиск"><i data-icon="search"></i></button>
+      <button data-panel="search" aria-label="Поиск" aria-controls="site-search" aria-expanded="false"><i data-icon="search"></i></button>
+      <section id="site-search" aria-label="Поиск по сайту" hidden>
+        <div class="search-bar">
+          <i data-icon="search"></i>
+          <input type="search" aria-label="Регион, тема или заголовок" placeholder="Регион, тема или заголовок" autocomplete="off">
+          <button class="search-close" aria-label="Закрыть поиск"><i data-icon="close"></i></button>
+        </div>
+        <div class="search-results"></div>
+      </section>
       <div class="location-wrap">
         <button id="location-button" aria-label="Мой регион" title="Мой регион" aria-controls="location-box" aria-expanded="false"><i data-icon="pin"></i></button>
         <section id="location-box" aria-labelledby="location-title" hidden>
@@ -68,7 +76,7 @@
         <ol class="steps">
           <li>
             <h3>Укажите место и дату</h3>
-            <p>Назовите город и суд. Если заседание уже назначено, добавьте дату и местное время. Подробности дела можно обсудить позже.</p>
+            <p>Выберите регион и город. Если дата заседания уже известна, отметьте её в календаре. Название суда можно указать в подробностях.</p>
           </li>
           <li>
             <h3>Согласуйте выезд</h3>
@@ -101,7 +109,7 @@
         <div class="questions">
           <details>
             <summary>Можно пригласить журналиста без публикации?</summary>
-            <p>Да. Выберите «Только присутствие» в заявке. Для выезда не нужно соглашаться на статью, видеорепортаж или интервью.</p>
+            <p>Да. Оставьте поле «Хочу обсудить публикацию» без отметки. Для выезда не нужно соглашаться на статью, видеорепортаж или интервью.</p>
           </details>
           <details>
             <summary>Сколько стоит выезд и что входит в цену?</summary>
@@ -109,7 +117,7 @@
           </details>
           <details>
             <summary>Заседание уже завтра. Успеет ли журналист?</summary>
-            <p>Укажите суд, дату и местное время начала. Редакции нужно проверить, кто свободен в вашем городе. Дождитесь подтверждения выезда. Само обращение не бронирует время журналиста.</p>
+            <p>Укажите город, суд и дату заседания. Редакции нужно проверить, кто свободен в вашем городе. Дождитесь подтверждения выезда. Само обращение не гарантирует выезд.</p>
           </details>
           <details>
             <summary>Чем журналист может помочь в суде?</summary>
@@ -117,11 +125,11 @@
           </details>
           <details>
             <summary>Как договориться о репортаже?</summary>
-            <p>Выберите «Обсудить публикацию». Журналист уточнит, что можно проверить и какие сведения вы хотите оставить в тайне. Решение о публикации редакция принимает отдельно. Оплата выезда не гарантирует выход материала.</p>
+            <p>Отметьте «Хочу обсудить публикацию». Журналист уточнит, что можно проверить и какие сведения вы хотите оставить в тайне. Решение о публикации редакция принимает отдельно. Оплата выезда не гарантирует выход материала.</p>
           </details>
           <details>
             <summary>Что указать в первом обращении?</summary>
-            <p>Начните с города, названия суда и контакта для ответа. Если дата пока неизвестна, оставьте её пустой. Не присылайте паспорта, медицинские документы и личные данные других людей.</p>
+            <p>Начните с города, названия суда и контакта для ответа. Дату заседания можно уточнить позже. Не присылайте паспорта, медицинские документы и личные данные других людей.</p>
           </details>
         </div>
       </section>
@@ -192,11 +200,12 @@
         </div>
       </section>
       <details class="about-notes">
-        <summary>Источники карты</summary>
+        <summary>Источники карты и справочника</summary>
         Карта схематична. Для глобуса адаптированы рельеф и границы
         <a href="https://www.naturalearthdata.com/">Natural Earth</a>, дневная и ночная карты
         <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> по лицензии
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Справочник населённых пунктов составлен по данным <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Названия отобраны и сгруппированы по регионам.
       </details>
     </article>
     <section class="wrap" id="page" hidden></section>

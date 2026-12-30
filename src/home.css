@@ -469,102 +469,6 @@ footer a:not(.logo):hover {
 .related .case-link {
   margin: 20px 0;
 }
-.date-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.date-fields label {
-  margin: 0;
-  min-width: 0;
-}
-.date-fields input {
-  margin-top: 6px;
-  min-width: 0;
-  height: 50px;
-}
-.request-dialog {
-  width: min(630px, 95vw);
-}
-.request-dialog .dialogBody {
-  padding: clamp(20px, 3vw, 34px);
-  max-height: 92dvh;
-}
-.request-dialog h2 {
-  margin-bottom: 12px;
-}
-.request {
-  display: grid;
-  gap: 14px;
-  font-size: 15px;
-}
-.request fieldset {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  border: none;
-  padding: 0;
-  margin: 0;
-  min-width: 0;
-}
-.request label,
-.request legend {
-  margin: 0;
-  padding: 0;
-  color: var(--ink);
-  font-weight: 550;
-}
-.request fieldset label {
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  font-size: 14px;
-  gap: 6px;
-  padding: 10px;
-  cursor: pointer;
-  border: 1px solid #c7d7eb;
-}
-.request legend {
-  margin-bottom: 6px;
-}
-.request fieldset label:has(:checked) {
-  background: #eaf3ff;
-  color: #0a47ac;
-  border-color: var(--accent);
-}
-.request input[type='radio'] {
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  margin: 0;
-  accent-color: var(--accent);
-}
-.request :is(input:not([type='radio']), select, textarea) {
-  display: block;
-  padding: 10px 12px;
-  margin-top: 5px;
-  font-size: 16px;
-  font-weight: 400;
-  min-width: 0;
-}
-.request :is(input:not([type='radio']), select) {
-  height: 46px;
-}
-.request :is(.request-info, small) {
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--muted);
-  margin: 0;
-}
-.request small:empty {
-  display: none;
-}
-.request .primary {
-  height: 50px;
-}
-.request .date-fields {
-  gap: 14px;
-}
 .regional-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 410px);
@@ -653,33 +557,6 @@ footer a:not(.logo):hover {
 @media (min-width: 561px) {
   .regional-request .primary {
     font-size: 15px;
-  }
-}
-@media (max-width: 620px) {
-  .request fieldset {
-    display: grid;
-  }
-  .request fieldset label {
-    min-height: 44px;
-    gap: 10px;
-  }
-  .request .date-fields:has(select) {
-    grid-template-columns: 1fr;
-  }
-  .request-dialog .close {
-    top: 12px;
-    right: 12px;
-  }
-  .request-dialog h2 {
-    padding-right: 10px;
-  }
-  .request .date-fields {
-    display: grid;
-    gap: 10px;
-  }
-  .request,
-  .request label {
-    min-width: 0;
   }
 }
 @media (max-width: 1240px) {
@@ -883,9 +760,6 @@ footer a:not(.logo):hover {
   }
   .tools .contact i {
     display: none;
-  }
-  .request .date-fields {
-    grid-template-columns: 1fr;
   }
   .foot-grid {
     grid-template-columns: 1fr;

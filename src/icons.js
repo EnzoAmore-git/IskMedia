@@ -2,6 +2,8 @@ const paths = {
   upRight: 'M5 19 19 5M6 5h13v13',
   search: 'M17 17l5 5M19 10.8a8.2 8.2 0 1 1-16.4 0 8.2 8.2 0 1 1 16.4 0',
   down: 'M6 9l6 6 6-6',
+  calendar:
+    'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 3v4m8-4v4M3 10h18M8 14h1m3 0h1m3 0h.1M8 17h1m3 0h1',
   mail: 'M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 6l10 7L22 6',
   menu: 'M2 7h20M2 17h20',
   close: 'M5 5l14 14m0-14L5 19',

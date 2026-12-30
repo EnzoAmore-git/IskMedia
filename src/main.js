@@ -11,6 +11,7 @@ import { mountHome, getCase, caseDetail, relatedCase } from './home.js'
 import regions from './regions.json'
 import { stories } from './stories.js'
 import { globe } from './globe.js'
+import { invitation, prepareRequest } from './invitation.js'
 import { mountLocation } from './location.js'
 import { icon } from './icons.js'
 
@@ -46,7 +47,6 @@ const panels = {
     `<div class="menuList"><button data-panel="search">Поиск</button><a href="#cases">Дела</a><a href="#materials">Материалы</a><button data-panel="regions">Регионы</button><a href="#about">О редакции</a><a href="#how">Как мы работаем</a><a href="#faq">Частые вопросы</a><button data-panel="story">Пригласить журналиста</button></div>`,
   ],
   regions: ['Регионы', findBox('Найти регион')],
-  search: ['Поиск', findBox('Регион, тема или заголовок')],
   selection: [
     'Стоимость выезда',
     '<p>Присутствие журналиста на заседании — платная услуга. Чтобы уточнить цену, укажите город, суд и количество заседаний, если оно уже известно.</p><p>Редакция проверит, есть ли свободный журналист поблизости. Если потребуется поездка из другого города, заранее обсудим расходы на дорогу, питание и проживание.</p><p>Публикация необязательна. Возможность съёмки и подготовки репортажа обсудим отдельно.</p>' +
@@ -60,38 +60,9 @@ const panels = {
   ],
   contact: [
     'Как обратиться в редакцию',
-    `<p>Укажите город и суд, добавьте дату заседания и контакт для ответа. Скачайте приглашение и передайте его редакции. Дождитесь подтверждения выезда.</p>${action}`,
+    `<p>Выберите регион и город, оставьте телефон или электронную почту. Дату заседания можно уточнить позже. Выезд состоится после подтверждения редакции.</p>${action}`,
   ],
-  story: [
-    'Пригласить журналиста',
-    `<form class="request" autocomplete="off">
-    <fieldset><legend>Какой формат вам подходит?</legend>
-      ${['Только присутствие', 'Обсудить публикацию', 'Пока не знаю']
-        .map(
-          (mode) =>
-            `<label><input type="radio" name="mode" value="${mode}" required>${mode}</label>`,
-        )
-        .join('')}
-    </fieldset>
-    <div class="date-fields">
-      <label>Регион или страна<select name="region" required><option value="">Выберите из списка</option>${[
-        ...regions,
-      ]
-        .sort(byName)
-        .map((r) => `<option value="${r.name}">${r.name}</option>`)
-        .join('')}</select></label>
-      <label>Город<input type="text" name="city" required maxlength="100" placeholder="Например, Смоленск"></label>
-    </div>
-    <div class="date-fields">
-      <label>Дата заседания<input type="date" name="date"></label>
-      <label>Местное время<input type="time" name="time"></label>
-    </div>
-    <label>Телефон или почта для ответа<input type="text" name="contact" required maxlength="150"></label>
-    <label>Суд и детали заседания<textarea name="story" rows="2" maxlength="2500" placeholder="Укажите суд, если он известен. Личные данные участников не нужны."></textarea></label>
-    <p class="request-info">Дату, время и детали можно уточнить позже. Выбор формата не означает согласия на публикацию.</p>
-    <p class="request-info" id="file-notice">Приглашение сохранится на вашем устройстве. Передайте файл редакции самостоятельно.</p>
-    <button class="primary" aria-describedby="file-notice">Скачать приглашение ${icon('down')}</button><small role="status"></small></form>`,
-  ],
+  story: ['Пригласить журналиста', invitation],
 }
 function byName(a, b) {
   return a.name.localeCompare(b.name, 'ru')
@@ -123,8 +94,73 @@ function regRow(r) {
   return `<a class="row" href="#region/${r.code}"><span>${r.name}</span><small>${count(r.code) || '—'}</small></a>`
 }
 const norm = (s) => s.trim().toLowerCase().replaceAll('ё', 'е')
-const drafts = new Map()
-let lastDraft = ''
+const searchBox = $('#site-search')
+const searchButton = $('header [data-panel=search]')
+const searchInput = searchBox.querySelector('input')
+function closeSearch(restore = false) {
+  if (searchBox.hidden) return
+  searchBox.hidden = true
+  searchButton.setAttribute('aria-expanded', 'false')
+  if (restore)
+    (searchButton.offsetWidth ? searchButton : $('.tools .menu')).focus({ preventScroll: true })
+}
+function toggleSearch() {
+  if (!searchBox.hidden) return closeSearch(true)
+  if (dialog.open) dialog.close()
+  searchBox.hidden = false
+  searchButton.setAttribute('aria-expanded', 'true')
+  searchInput.value = ''
+  searchInput.oninput()
+  searchInput.focus({ preventScroll: true })
+}
+searchInput.oninput = () => {
+  const q = norm(searchInput.value)
+  const places = q ? regions.filter((r) => norm(r.name).includes(q)).sort(byName) : []
+  const found = stories.filter((s) =>
+    norm(s.title + ' ' + region(s.region).name + ' ' + s.type).includes(q),
+  )
+  const list = q
+    ? found
+    : found
+        .filter((s) => s.date)
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 4)
+  const results = searchBox.querySelector('.search-results')
+  results.innerHTML =
+    (places.length ? '<h3>Регионы</h3>' + places.map(regRow).join('') : '') +
+      (list.length
+        ? '<h3>' + (q ? 'Материалы' : 'Последние публикации') + '</h3>' + list.map(row).join('')
+        : '') || '<p>По этому запросу ничего не найдено</p>'
+  results.scrollTop = 0
+}
+searchBox.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    closeSearch(true)
+    return
+  }
+  const items = [searchInput, ...searchBox.querySelectorAll('a')]
+  if (e.key === 'Enter' && e.target === searchInput) {
+    e.preventDefault()
+    items[1]?.click()
+  }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault()
+    const step = e.key === 'ArrowUp' ? -1 : 1
+    items[(items.indexOf(e.target) + step + items.length) % items.length].focus()
+  }
+})
+searchBox.addEventListener('click', (e) => {
+  if (e.target.closest('.search-close')) closeSearch(true)
+  else if (e.target.closest('a')) closeSearch()
+})
+function outsideSearch(e) {
+  if (!searchBox.contains(e.target) && !e.target.closest('[data-panel=search]')) closeSearch()
+}
+document.addEventListener('pointerdown', outsideSearch)
+document.addEventListener('focusin', outsideSearch)
+window.addEventListener('hashchange', () => closeSearch())
+
 function saveText(form, filename, content) {
   const link = document.createElement('a')
   link.download = filename
@@ -133,43 +169,6 @@ function saveText(form, filename, content) {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000)
   form.querySelector('[role=status]').textContent = 'Файл подготовлен. Передайте его редакции.'
 }
-function prepareRequest(form) {
-  const [route, code] = location.hash.slice(1).split('/')
-  const from =
-    route === 'region' ? region(code) : route === 'material' ? region(stories[code]?.region) : null
-  const fields = form.elements
-  const name = from?.name ?? preferredRegion()?.name ?? lastDraft
-  const draft = drafts.get(name) ?? { region: name }
-  for (const [name, value] of Object.entries(draft)) fields.namedItem(name).value = value
-  const save = () => {
-    const data = Object.fromEntries(new FormData(form))
-    lastDraft = data.region
-    drafts.set(lastDraft, data)
-    return data
-  }
-  form.oninput = () => {
-    save()
-    form.querySelector('[role=status]').textContent = ''
-    fields.city.setCustomValidity(fields.city.value.trim() ? '' : 'Укажите город')
-    fields.contact.setCustomValidity(fields.contact.value.trim() ? '' : 'Укажите телефон или почту')
-  }
-  form.onsubmit = (e) => {
-    e.preventDefault()
-    const { mode, region, city, date, time, contact, story } = save()
-    const lines = [
-      'Приглашение журналиста на судебное заседание',
-      'Формат — ' + mode,
-      'Регион или страна — ' + region,
-      'Город — ' + city.trim(),
-      'Дата — ' + (date ? date.split('-').reverse().join('.') : 'уточняется'),
-      'Местное время — ' + (time || 'уточняется'),
-      'Связаться со мной — ' + contact.trim(),
-    ]
-    if (story.trim()) lines.push('', story.trim())
-    lines.push('', 'Вопрос о публикации решается отдельно.')
-    saveText(form, 'Обращение в редакцию.txt', lines.join('\n'))
-  }
-}
 function panel(key) {
   const [title, content] = panels[key]
   body.innerHTML = `<h2 id="modalTitle">${title}</h2>${content}`
@@ -177,24 +176,29 @@ function panel(key) {
   dialog.setAttribute('aria-labelledby', 'modalTitle')
   if (!dialog.open) dialog.showModal()
   body.scrollTop = 0
-  if (key === 'regions' || key === 'search') {
+  if (key === 'regions') {
     const input = body.querySelector('input')
     input.oninput = () => {
       const q = norm(input.value)
       const list = regions.filter((r) => norm(r.name).includes(q)).sort(byName)
-      const found = stories.filter((s) =>
-        norm(s.title + ' ' + region(s.region).name + ' ' + s.type).includes(q),
-      )
-      const results =
-        key === 'regions'
-          ? list.map(regRow).join('')
-          : (q ? list.map(regRow).join('') : '') + found.map(row).join('')
-      $('.results').innerHTML = results || '<p>Ничего не найдено. Попробуйте другой запрос.</p>'
+      body.querySelector('.results').innerHTML =
+        list.map(regRow).join('') || '<p>Регион не найден</p>'
     }
     input.oninput()
     input.focus()
   }
-  if (key === 'story') prepareRequest(body.querySelector('form'))
+  if (key === 'story') {
+    const [route, code] = location.hash.slice(1).split('/')
+    const from =
+      route === 'region'
+        ? region(code)
+        : route === 'material'
+          ? region(stories[code]?.region)
+          : route === 'case'
+            ? region(getCase(code)?.updates[0]?.region)
+            : null
+    prepareRequest(body.querySelector('form'), from ?? preferredRegion())
+  }
   if (key === 'correction') {
     const form = body.querySelector('form')
     form.onsubmit = (e) => {
@@ -205,7 +209,8 @@ function panel(key) {
 }
 document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-panel]')
-  if (button) panel(button.dataset.panel)
+  if (button?.dataset.panel === 'search') toggleSearch()
+  else if (button) panel(button.dataset.panel)
   else if (e.target.closest('.close,dialog a') || e.target === dialog) dialog.close()
 })
 $('.footer-documents').insertAdjacentHTML('beforeend', documentLinks())
