@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+tmp/
+output/
+.env
+.env.*
+*.private.*
+*.log

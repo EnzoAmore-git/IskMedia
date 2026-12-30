@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Искмедиа — журналист на судебном заседании</title>
+  <meta name="description" content="Пригласите журналиста на открытое заседание суда. Присутствие без публикации или обсуждение репортажа о вашем деле. Материалы по регионам.">
+  <link rel="icon" href="/mark.svg">
+  <link rel="preload" as="image" href="/earth.jpg">
+</head>
+<body>
+  <header class="wrap">
+    <a href="#" class="logo"><img src="/mark.svg" alt="" width="43" height="43">ИСКМЕДИА</a>
+    <nav aria-label="Основная навигация">
+      <a href="#cases">Дела</a>
+      <a href="#materials">Материалы</a>
+      <button data-panel="regions">Регионы <i data-icon="down"></i></button>
+      <a href="#about">О редакции</a>
+    </nav>
+    <div class="tools">
+      <button data-panel="search" aria-label="Поиск"><i data-icon="search"></i></button>
+      <div class="location-wrap">
+        <button id="location-button" aria-label="Мой регион" title="Мой регион" aria-controls="location-box" aria-expanded="false"><i data-icon="pin"></i></button>
+        <section id="location-box" aria-labelledby="location-title" hidden>
+          <div class="location-content" aria-live="polite"></div>
+          <button class="location-close" data-geo="close" aria-label="Закрыть выбор региона"><i data-icon="close"></i></button>
+        </section>
+      </div>
+      <button class="contact" data-panel="story" aria-label="Пригласить журналиста"><span>Пригласить журналиста</span><i data-icon="upRight"></i></button>
+      <button class="menu" data-panel="menu" aria-label="Меню"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="wrap">
+      <div class="hero">
+        <div class="hero-light" aria-hidden="true"><canvas class="waves"></canvas></div>
+        <div class="copy">
+          <div class="eyebrow"><span></span>Информационное агентство</div>
+          <h1>Журналист<br>на судебном<br><em>заседании</em></h1>
+          <p>Можно пригласить журналиста в&nbsp;суд без&nbsp;огласки. Стоимость выезда согласуем заранее. Если нужен репортаж о&nbsp;вашем деле, обсудим его отдельно.</p>
+          <div class="actions">
+            <button class="primary" data-panel="story">Пригласить журналиста <i data-icon="upRight"></i></button>
+            <a class="how" href="#how"><i data-icon="down"></i>Как мы работаем</a>
+          </div>
+        </div>
+        <div class="map" aria-label="Интерактивная карта регионов">
+          <div class="globe" role="group" aria-label="Перетащите для вращения. Масштаб — кнопками или Shift и колесом мыши">
+            <canvas id="earth" aria-label="Вращайте глобус перетаскиванием или выберите регион из списка"></canvas>
+            <div class="markers"></div>
+            <div class="tip" hidden><div><strong></strong><small></small></div><i data-icon="upRight"></i></div>
+          </div>
+          <div class="controls">
+            <button data-panel="regions" class="hint"><i data-icon="rotate"></i><span>Выбрать регион <u>из&nbsp;списка</u></span></button>
+            <div class="zoom">
+              <button aria-label="Уменьшить" title="Уменьшить" id="minus"><i data-icon="minus"></i></button>
+              <button aria-label="Увеличить" title="Увеличить" id="plus"><i data-icon="plus"></i></button>
+              <button aria-label="Исходный вид" title="Исходный вид" id="reset"><i data-icon="reset"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="block" id="how" aria-labelledby="how-label">
+        <div class="section-top">
+          <h2 id="how-label">Как мы работаем</h2>
+          <button class="more" data-panel="selection">Стоимость выезда <i data-icon="upRight"></i></button>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Укажите место и дату</h3>
+            <p>Назовите город и суд. Если заседание уже назначено, добавьте дату и местное время. Подробности дела можно обсудить позже.</p>
+          </li>
+          <li>
+            <h3>Согласуйте выезд</h3>
+            <p>Редакция проверит, кто сможет приехать, и уточнит стоимость. Можно пригласить журналиста на одно заседание или на весь процесс.</p>
+          </li>
+          <li>
+            <h3>Встретьтесь в суде</h3>
+            <p>Журналист будет присутствовать на открытом заседании. Если хотите рассказать о деле публично, отдельно обсудим статью или видео.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="cases" class="block" aria-labelledby="case-label">
+        <div class="section-top">
+          <h2 id="case-label">Следим за делом</h2>
+        </div>
+        <div id="case-feature"></div>
+      </section>
+
+      <section class="block" id="news" aria-labelledby="news-label">
+        <div class="section-top">
+          <h2 id="news-label">Новые материалы</h2>
+          <a class="more" href="#materials">Все материалы <i data-icon="right"></i></a>
+        </div>
+        <div class="news-grid"></div>
+      </section>
+
+      <section id="faq" class="block" aria-labelledby="faq-label">
+        <h2 id="faq-label">Частые вопросы</h2>
+        <div class="questions">
+          <details>
+            <summary>Можно пригласить журналиста без публикации?</summary>
+            <p>Да. Выберите «Только присутствие» в заявке. Для выезда не нужно соглашаться на статью, видеорепортаж или интервью.</p>
+          </details>
+          <details>
+            <summary>Сколько стоит выезд и что входит в цену?</summary>
+            <p>Выезд платный. Цена зависит от города и количества заседаний. Если журналисту нужно ехать из другого города, отдельно обсуждаются дорога, питание и проживание. До подтверждения выезда уточните общую сумму у редакции.</p>
+          </details>
+          <details>
+            <summary>Заседание уже завтра. Успеет ли журналист?</summary>
+            <p>Укажите суд, дату и местное время начала. Редакции нужно проверить, кто свободен в вашем городе. Дождитесь подтверждения выезда. Само обращение не бронирует время журналиста.</p>
+          </details>
+          <details>
+            <summary>Чем журналист может помочь в суде?</summary>
+            <p>Журналист присутствует на открытом заседании как наблюдатель. Он не выступает в суде от вашего имени. Редакция не может гарантировать срок рассмотрения дела или решение суда.</p>
+          </details>
+          <details>
+            <summary>Как договориться о репортаже?</summary>
+            <p>Выберите «Обсудить публикацию». Журналист уточнит, что можно проверить и какие сведения вы хотите оставить в тайне. Решение о публикации редакция принимает отдельно. Оплата выезда не гарантирует выход материала.</p>
+          </details>
+          <details>
+            <summary>Что указать в первом обращении?</summary>
+            <p>Начните с города, названия суда и контакта для ответа. Если дата пока неизвестна, оставьте её пустой. Не присылайте паспорта, медицинские документы и личные данные других людей.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="invite" aria-labelledby="invite-label">
+        <div>
+          <h2 id="invite-label">Нужен журналист в суде?</h2>
+          <p>Уточните возможность выезда в ваш город. Дату можно указать позже.</p>
+        </div>
+        <button class="primary" data-panel="story">Пригласить журналиста <i data-icon="upRight"></i></button>
+      </section>
+    </section>
+    <article class="wrap" id="about-page" aria-labelledby="about-title" hidden>
+      <a class="back" href="#"><i data-icon="left"></i> На главную</a>
+      <div class="about-intro">
+        <div>
+          <div class="eyebrow"><span></span>Информационное агентство</div>
+          <h1 id="about-title">О редакции</h1>
+          <p>«Искмедиа» рассказывает о судебных делах в&nbsp;регионах. Мы ходим на открытые заседания и объясняем, о чём спорят стороны, что уже решил суд и какие вопросы остаются открытыми.</p>
+          <p>Вы можете пригласить нашего журналиста на заседание, даже если хотите обойтись без огласки.</p>
+          <div class="about-links">
+            <a class="more" href="#materials">Читать материалы <i data-icon="right"></i></a>
+            <button class="more" data-panel="regions"><i data-icon="pin"></i> Выбрать регион</button>
+          </div>
+        </div>
+        <img src="/editorial/press.svg" width="720" height="510" alt="">
+      </div>
+
+      <section class="about-row">
+        <h2>Журналист на&nbsp;заседании</h2>
+        <div>
+          <h3>Присутствие без огласки</h3>
+          <p>Журналист приезжает на одно заседание или на несколько слушаний по вашему делу. Он наблюдает за процессом. Если вы выбрали только присутствие, давать интервью и соглашаться на съёмку не нужно.</p>
+          <p>Журналист не выступает в суде от вашего имени. Мы не можем обещать, что дело рассмотрят быстрее или решат в вашу пользу.</p>
+        </div>
+        <div>
+          <h3>Если вы хотите рассказать о деле</h3>
+          <p>Предложите редакции тему для статьи или видеорепортажа. Расскажите, что произошло, какие документы это подтверждают и о чём вы не готовы говорить публично.</p>
+          <p>Вы оплачиваете выезд журналиста. Решение о публикации редакция принимает отдельно.</p>
+          <button class="more" data-panel="selection">Стоимость выезда <i data-icon="upRight"></i></button>
+        </div>
+      </section>
+
+      <section class="about-row">
+        <h2>Как мы пишем о&nbsp;делах</h2>
+        <div>
+          <h3>Отделяем факты от версий</h3>
+          <p>Указываем, кто и что сказал в зале суда. Если участники по-разному описывают одно событие, объясняем, в чём они расходятся и что удалось подтвердить документами.</p>
+          <p>Заметили неточность? Укажите ссылку на материал и фрагмент, который стоит проверить.</p>
+          <button class="more" data-panel="correction">Сообщить об ошибке <i data-icon="upRight"></i></button>
+        </div>
+        <div>
+          <h3>Собираем историю по датам</h3>
+          <p>В рубрике «Следим за делом» можно прочитать все материалы об одном споре по порядку.</p>
+          <p>У каждой записи есть дата. От первого обращения жителей можно перейти к заседанию и узнать, какие документы запросил суд.</p>
+          <a class="more" href="#case/resettlement">Дело о расселении дома <i data-icon="right"></i></a>
+        </div>
+      </section>
+
+      <section class="about-row about-contact">
+        <h2>Связаться с&nbsp;редакцией</h2>
+        <div>
+          <p>Укажите город, суд и дату заседания, если она уже известна. Уточним, кто сможет приехать, и согласуем стоимость. Выезд можно обсудить и в городе, о котором ещё нет публикаций.</p>
+          <div class="about-links">
+            <button class="primary" data-panel="story">Пригласить журналиста <i data-icon="upRight"></i></button>
+            <a class="more" href="#documents/imprint">Выходные данные <i data-icon="right"></i></a>
+          </div>
+        </div>
+      </section>
+      <details class="about-notes">
+        <summary>Источники карты</summary>
+        Карта схематична. Для глобуса адаптированы рельеф и границы
+        <a href="https://www.naturalearthdata.com/">Natural Earth</a>, дневная и ночная карты
+        <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> по лицензии
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      </details>
+    </article>
+    <section class="wrap" id="page" hidden></section>
+  </main>
+  <footer class="wrap">
+    <div class="foot-grid">
+      <div class="signature">
+        <a href="#" class="logo"><img src="/mark.svg" alt="" width="43" height="43">ИСКМЕДИА</a>
+        <p>Информационное агентство</p>
+      </div>
+      <div><h3>Читать</h3><a href="#cases">Следим за делом</a><a href="#materials">Материалы</a><button data-panel="regions">Регионы</button></div>
+      <div><h3>Связаться</h3><button data-panel="story">Пригласить журналиста</button><button data-panel="contact">Как обратиться</button><button data-panel="correction">Сообщить об ошибке</button></div>
+      <div><h3>Об агентстве</h3><a href="#about">О редакции</a><a href="#how">Как мы работаем</a><a href="#faq">Частые вопросы</a></div>
+      <div class="footer-documents"><h3>Документы</h3></div>
+    </div>
+    <div class="foot-line">
+      <small>© Искмедиа</small>
+      <button class="top-link">Наверх <i data-icon="upRight"></i></button>
+    </div>
+  </footer>
+  <dialog><div class="dialogBody"></div><button class="close" aria-label="Закрыть"><i data-icon="close"></i></button></dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

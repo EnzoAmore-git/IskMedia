@@ -1,0 +1,258 @@
+/* One full-bleed layer, below the live map and the copy. */
+.hero {
+  isolation: isolate;
+}
+.hero-light {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 48% 86% at 76% 34%, #48aeff 0%, #1186fa75 48%, transparent 90%),
+    linear-gradient(119deg, #0a3ab2 0%, #0755d9 48%, #116cf1 80%, #104dcc 100%);
+}
+.waves {
+  width: 100%;
+  height: 100%;
+  display: block;
+  mix-blend-mode: screen;
+  opacity: 0.79;
+  mask-image:
+    linear-gradient(90deg, #0008, #0002 7%, #0001 23%, #0002 38%, #000 54%),
+    linear-gradient(to top, transparent, #0001 55px, #000 135px);
+  mask-composite: intersect;
+}
+@media (max-width: 760px) {
+  .hero-light {
+    background:
+      radial-gradient(ellipse 75% 39% at 58% 72%, #40a5ff, transparent),
+      linear-gradient(150deg, #0a3ab2, #0664e9 66%, #1245bf);
+  }
+  .waves {
+    mask-image: linear-gradient(
+      to bottom,
+      #0001 39%,
+      #0003 55%,
+      #000 68%,
+      #000 calc(100% - 98px),
+      transparent calc(100% - 36px)
+    );
+  }
+}
+
+@media (max-width: 405px) {
+  .tools .contact i {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .tools > button[data-panel='search'] {
+    display: none;
+  }
+}
+
+/* Let the button and lower divider take turns within a single cycle. */
+#home {
+  --accent-cycle: 8s;
+}
+#how {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #how::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    width: 20%;
+    height: 29px;
+    left: 0;
+    top: -15px;
+    opacity: 0;
+    background:
+      radial-gradient(
+        ellipse 47% 1.5px at 50% 50%,
+        #fff 0%,
+        #95dfff 14%,
+        #43b2ff 41%,
+        transparent 100%
+      ),
+      radial-gradient(ellipse 44% 4px at 50% 50%, #399cff80, transparent),
+      radial-gradient(ellipse 50% 14px at 50% 50%, #399cff21, transparent);
+    animation: rule-light var(--accent-cycle) cubic-bezier(0.39, 0.14, 0.56, 0.92) infinite;
+  }
+  @keyframes rule-light {
+    0%,
+    36% {
+      opacity: 0;
+      transform: translateX(-42%) scaleX(0.24);
+    }
+    45% {
+      opacity: 0.78;
+    }
+    60% {
+      opacity: 0.92;
+      transform: translateX(200%) scaleX(1);
+    }
+    75% {
+      opacity: 0.72;
+    }
+    84%,
+    100% {
+      opacity: 0;
+      transform: translateX(442%) scaleX(0.3);
+    }
+  }
+
+  .hero .primary {
+    position: relative;
+    isolation: isolate;
+    transition:
+      background 0.25s,
+      box-shadow 0.3s;
+  }
+  .hero .primary::before,
+  .hero .primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .hero .primary::before {
+    opacity: 0;
+    box-shadow:
+      0 0 12px -3px #a0eaff,
+      0 5px 35px -3px #a0eaff,
+      inset 0 1px 2px #ffffffab;
+    animation: light-pulse var(--accent-cycle) ease-in-out infinite;
+  }
+  .hero .primary::after {
+    background:
+      linear-gradient(
+          112deg,
+          transparent 34%,
+          #ffffff0d 40%,
+          #81bbff57 48%,
+          transparent 54%,
+          #ffffff2e 57%,
+          transparent 61%
+        )
+        no-repeat,
+      radial-gradient(ellipse 12% 4px at 50% 0%, #fff, transparent 100%) no-repeat,
+      radial-gradient(ellipse 10% 3px at 46% 100%, #ffffffc2, transparent 100%) no-repeat;
+    background-size: 260% 100%;
+    background-position: 105% 50%;
+    animation: shine var(--accent-cycle) cubic-bezier(0.36, 0.03, 0.24, 0.98) infinite;
+  }
+  @keyframes shine {
+    0%,
+    6% {
+      background-position: 105% 50%;
+    }
+    24%,
+    100% {
+      background-position: -5% 50%;
+    }
+  }
+  @keyframes light-pulse {
+    0%,
+    6%,
+    27%,
+    100% {
+      opacity: 0;
+    }
+    13% {
+      opacity: 0.37;
+    }
+  }
+  .hero .primary:is(:hover, :focus-visible) {
+    background: #e9f5ff;
+    box-shadow: 0 6px 30px #6acbff65;
+  }
+  :is(.primary, .more, .case-link) svg,
+  .how svg {
+    transition: transform 0.28s ease;
+  }
+  :is(.primary, .more, .case-link):is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
+  }
+  .how:hover svg {
+    transform: translateY(2px);
+  }
+}
+
+/* The first screen stays still. Content below it arrives once, without changing layout. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :is(#home, footer) .arriving:not(:focus-within) {
+    animation: section-arrival 1.15s cubic-bezier(0.19, 0.68, 0.22, 1) var(--arrival-delay)
+      backwards;
+  }
+  @keyframes section-arrival {
+    from {
+      opacity: 0;
+      translate: 0 clamp(32px, 5vh, 56px);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .steps .step-lit::after {
+    height: 21px;
+    margin-top: -10px;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 49% 1.45px, #fff, #449fff 24%, #1b63efa0 55%, transparent) no-repeat,
+      radial-gradient(ellipse 50% 9px, #388fff4d, transparent) no-repeat,
+      linear-gradient(to right, #afc6e8 55%, #eaf1fa) no-repeat;
+    background-size:
+      55% 100%,
+      55% 100%,
+      100% 1px;
+    --light-start: -125% 50%;
+    --light-end: 225% 50%;
+    animation: step-light 1.1s cubic-bezier(0.28, 0.18, 0.52, 0.9) var(--light-delay) both;
+  }
+  @keyframes step-light {
+    from {
+      background-position: var(--light-start), var(--light-start), center;
+    }
+    to {
+      background-position: var(--light-end), var(--light-end), center;
+    }
+  }
+  @media (max-width: 760px) {
+    .steps li::after {
+      display: block;
+      left: 17px;
+      right: auto;
+      top: 40px;
+      bottom: 0;
+      height: auto;
+      width: 1px;
+      background: linear-gradient(to bottom, #afc6e8, #eaf1fa);
+    }
+    .steps .step-lit::after {
+      left: 7px;
+      width: 21px;
+      height: auto;
+      margin-top: 0;
+      background:
+        radial-gradient(ellipse 1.45px 49%, #fff, #449fff 24%, #1b63efa0 55%, transparent) no-repeat,
+        radial-gradient(ellipse 9px 50%, #388fff4d, transparent) no-repeat,
+        linear-gradient(to bottom, #afc6e8, #eaf1fa) no-repeat;
+      background-size:
+        100% 55%,
+        100% 55%,
+        1px 100%;
+      --light-start: 50% -125%;
+      --light-end: 50% 225%;
+    }
+  }
+}
